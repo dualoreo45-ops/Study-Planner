@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test – Matric Planner</title>
+  <link rel="stylesheet" href="test.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="nav">
+      <h1 class="logo">Quick Test</h1>
+      <div class="nav-badge">Check your concepts</div>
+    </header>
+
+    <section class="section">
+      <div class="glass-card">
+        <h3>🧠 Advanced Math Test (10 MCQs)</h3>
+        <p class="test-info">12th Class Level - Challenge Yourself!</p>
+
+        <!-- Question 1 -->
+        <div class="question" data-answer="b">
+          <p>Q1: If f(x) = x² + 3x + 2, then f'(2) = ?</p>
+          <label><input type="radio" name="q1" value="a"> 5</label>
+          <label><input type="radio" name="q1" value="b"> 7</label>
+          <label><input type="radio" name="q1" value="c"> 9</label>
+          <label><input type="radio" name="q1" value="d"> 11</label>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question" data-answer="c">
+          <p>Q2: The value of ∫₀¹ (2x + 1) dx is?</p>
+          <label><input type="radio" name="q2" value="a"> 1</label>
+          <label><input type="radio" name="q2" value="b"> 1.5</label>
+          <label><input type="radio" name="q2" value="c"> 2</label>
+          <label><input type="radio" name="q2" value="d"> 3</label>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question" data-answer="a">
+          <p>Q3: If sinθ = 3/5, then cos2θ = ?</p>
+          <label><input type="radio" name="q3" value="a"> 7/25</label>
+          <label><input type="radio" name="q3" value="b"> 16/25</label>
+          <label><input type="radio" name="q3" value="c"> 9/25</label>
+          <label><input type="radio" name="q3" value="d"> 24/25</label>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question" data-answer="d">
+          <p>Q4: The limit lim(x→0) (sin x)/x equals?</p>
+          <label><input type="radio" name="q4" value="a"> 0</label>
+          <label><input type="radio" name="q4" value="b"> ∞</label>
+          <label><input type="radio" name="q4" value="c"> -1</label>
+          <label><input type="radio" name="q4" value="d"> 1</label>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="question" data-answer="b">
+          <p>Q5: The derivative of ln(x²) is?</p>
+          <label><input type="radio" name="q5" value="a"> 1/x²</label>
+          <label><input type="radio" name="q5" value="b"> 2/x</label>
+          <label><input type="radio" name="q5" value="c"> 2x</label>
+          <label><input type="radio" name="q5" value="d"> 1/(2x)</label>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="question" data-answer="c">
+          <p>Q6: The value of log₂(32) is?</p>
+          <label><input type="radio" name="q6" value="a"> 4</label>
+          <label><input type="radio" name="q6" value="b"> 6</label>
+          <label><input type="radio" name="q6" value="c"> 5</label>
+          <label><input type="radio" name="q6" value="d"> 8</label>
+        </div>
+
+        <!-- Question 7 -->
+        <div class="question" data-answer="a">
+          <p>Q7: If A = [[1,2],[3,4]], then det(A) = ?</p>
+          <label><input type="radio" name="q7" value="a"> -2</label>
+          <label><input type="radio" name="q7" value="b"> 2</label>
+          <label><input type="radio" name="q7" value="c"> -10</label>
+          <label><input type="radio" name="q7" value="d"> 10</label>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="question" data-answer="d">
+          <p>Q8: The general solution of dy/dx = 2x is?</p>
+          <label><input type="radio" name="q8" value="a"> y = x + C</label>
+          <label><input type="radio" name="q8" value="b"> y = 2x + C</label>
+          <label><input type="radio" name="q8" value="c"> y = x²</label>
+          <label><input type="radio" name="q8" value="d"> y = x² + C</label>
+        </div>
+
+        <!-- Question 9 -->
+        <div class="question" data-answer="b">
+          <p>Q9: The value of (1+i)² is?</p>
+          <label><input type="radio" name="q9" value="a"> 1 + 2i</label>
+          <label><input type="radio" name="q9" value="b"> 2i</label>
+          <label><input type="radio" name="q9" value="c"> -2i</label>
+          <label><input type="radio" name="q9" value="d"> 2</label>
+        </div>
+
+        <!-- Question 10 -->
+        <div class="question" data-answer="c">
+          <p>Q10: The sum of infinite GP: 1 + 1/2 + 1/4 + ... is?</p>
+          <label><input type="radio" name="q10" value="a"> 1</label>
+          <label><input type="radio" name="q10" value="b"> 1.5</label>
+          <label><input type="radio" name="q10" value="c"> 2</label>
+          <label><input type="radio" name="q10" value="d"> ∞</label>
+        </div>
+
+        <button class="primary-btn" id="submitBtn">Submit Test</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="glass-card result-card" id="resultCard" hidden>
+        <h3>📊 Your Result</h3>
+        <div class="result-box">
+          <p class="score-text" id="scoreText"></p>
+          <p class="feedback-text" id="feedbackText"></p>
+        </div>
+        <button class="primary-btn" onclick="location.reload()">Retake Test</button>
+      </div>
+    </section>
+
+    <footer class="footer section">
+      <p>Take small tests daily to stay exam-ready.</p>
+    </footer>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item">
+      <span class="nav-icon">📅</span>
+      Planner
+    </a>
+    <a href="progress.html" class="nav-item">
+      <span class="nav-icon">📊</span>
+      Progress
+    </a>
+    <a href="career.html" class="nav-item">
+      <span class="nav-icon">🚀</span>
+      Career
+    </a>
+    <a href="test.html" class="nav-item active">
+      <span class="nav-icon">📝</span>
+      Test
+    </a>
+  </nav>
+
+  <script src="test.js"></script>
+</body>
+</html>

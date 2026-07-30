@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matric Study Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="nav">
+      <h1 class="logo">Matric Planner</h1>
+      <div class="nav-badge">Study Smart</div>
+    </header>
+
+    <!-- Action Buttons -->
+    <section class="section">
+      <div class="action-buttons">
+        <button class="action-btn" onclick="openModal('profileModal')">
+          <span class="action-btn-icon">👤</span>
+          <span>Profile</span>
+        </button>
+        <button class="action-btn" onclick="openModal('settingsModal')">
+          <span class="action-btn-icon">⚙️</span>
+          <span>Settings</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Profile Modal -->
+    <div class="modal" id="profileModal">
+      <div class="modal-content glass-card">
+        <div class="modal-header">
+          <h3>👤 Student Profile</h3>
+          <button class="close-btn" onclick="closeModal('profileModal')">✕</button>
+        </div>
+        <div id="profileForm">
+          <div class="form-row">
+            <label>Full Name</label>
+            <input type="text" id="studentName" placeholder="e.g. Muhammad Ahmed" />
+          </div>
+          <div class="form-row">
+            <label>Class</label>
+            <select id="studentClass">
+              <option value="">Select Class</option>
+              <option>9th Class</option>
+              <option>10th Class</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>School Name</label>
+            <input type="text" id="studentSchool" placeholder="e.g. Punjab College" />
+          </div>
+          <div class="form-row">
+            <label>Study Goal</label>
+            <input type="text" id="studentGoal" placeholder="e.g. Get 90%" />
+          </div>
+          <button class="primary-btn" onclick="saveProfile()">Save Profile</button>
+        </div>
+        <div id="profileCard" class="profile-card" hidden>
+          <div class="profile-avatar">👨‍🎓</div>
+          <h2 id="displayName">Student Name</h2>
+          <p id="displayClass" class="profile-class">Class</p>
+          <p id="displaySchool" class="profile-school">School Name</p>
+          <div class="profile-goal">
+            <span>🎯 Goal:</span>
+            <span id="displayGoal">Study Goal</span>
+          </div>
+          <button class="secondary-btn" onclick="editProfile()">Edit Profile</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+      <div class="modal-content glass-card">
+        <div class="modal-header">
+          <h3>⚙️ Settings</h3>
+          <button class="close-btn" onclick="closeModal('settingsModal')">✕</button>
+        </div>
+        <div class="setting-item">
+          <label>Language</label>
+          <div class="toggle-group">
+            <button class="lang-btn active">English</button>
+            <button class="lang-btn">اردو</button>
+          </div>
+        </div>
+        <div class="setting-item">
+          <label>Theme Mode</label>
+          <div class="lamp-container">
+            <div class="lamp" id="lamp">
+              <div class="lamp-shade"></div>
+              <div class="lamp-light"></div>
+              <div class="lamp-string" onclick="toggleTheme()"></div>
+            </div>
+            <button class="toggle-btn" onclick="toggleTheme()">Pull the string!</button>
+          </div>
+          <p class="mode-text" id="modeText">Current: Dark Mode</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="hero section">
+      <div class="hero-content">
+        <h2>Plan. Focus. Top the board.</h2>
+        <p>Create your daily study plan for Matric – subjects, chapters, and timing – all in one animated, mobile-friendly app.</p>
+        <button class="primary-btn" id="startBtn">Start Planning</button>
+      </div>
+    </section>
+
+    <section class="planner section" id="plannerSection">
+      <div class="glass-card">
+        <h3>📚 Create a Study Task</h3>
+        <div class="form-row">
+          <label>Subject</label>
+          <select id="subject">
+            <option value="">Select subject</option>
+            <option>Math</option>
+            <option>Physics</option>
+            <option>Chemistry</option>
+            <option>Biology</option>
+            <option>English</option>
+            <option>Urdu</option>
+            <option>Computer</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Chapter / Topic</label>
+          <input type="text" id="topic" placeholder="e.g. Quadratic Equations" />
+        </div>
+        <div class="form-row">
+          <label>Study Time (minutes)</label>
+          <input type="number" id="duration" placeholder="e.g. 45" />
+        </div>
+        <button class="primary-btn" id="addTaskBtn">Add Task</button>
+      </div>
+    </section>
+
+    <section class="tasks section" id="tasksSection">
+      <div class="glass-card">
+        <div class="card-header">
+          <h3>📋 Today's Plan</h3>
+          <span class="pill">Matric Board Prep</span>
+        </div>
+        <ul id="taskList" class="task-list"></ul>
+        <div class="progress-area">
+          <p>Overall Progress</p>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <span id="progressText">0% completed</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer section">
+      <p>Made for Matric students in Pakistan — stay consistent, not perfect.</p>
+    </footer>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item active">
+      <span class="nav-icon">📅</span>
+      Planner
+    </a>
+    <a href="progress.html" class="nav-item">
+      <span class="nav-icon">📊</span>
+      Progress
+    </a>
+    <a href="career.html" class="nav-item">
+      <span class="nav-icon">🚀</span>
+      Career
+    </a>
+    <a href="test.html" class="nav-item">
+      <span class="nav-icon">📝</span>
+      Test
+    </a>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Progress – Matric Planner</title>
+  <link rel="stylesheet" href="progress.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="nav">
+      <h1 class="logo">Progress</h1>
+      <div class="nav-badge">Track your growth</div>
+    </header>
+
+    <section class="hero section">
+      <div class="hero-content">
+        <h2>Your Study Progress</h2>
+        <p>See how much syllabus you have covered for each Matric subject.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="glass-card">
+        <h3>Subject Overview</h3>
+
+        <div class="progress-row">
+          <div class="label">
+            <span>Math</span>
+            <span class="percent-text" data-percent="70">70%</span>
+          </div>
+          <div class="bar">
+            <div class="fill" data-percent="70"></div>
+          </div>
+        </div>
+
+        <div class="progress-row">
+          <div class="label">
+            <span>Physics</span>
+            <span class="percent-text" data-percent="55">55%</span>
+          </div>
+          <div class="bar">
+            <div class="fill" data-percent="55"></div>
+          </div>
+        </div>
+
+        <div class="progress-row">
+          <div class="label">
+            <span>Chemistry</span>
+            <span class="percent-text" data-percent="40">40%</span>
+          </div>
+          <div class="bar">
+            <div class="fill" data-percent="40"></div>
+          </div>
+        </div>
+
+        <div class="progress-row">
+          <div class="label">
+            <span>English</span>
+            <span class="percent-text" data-percent="80">80%</span>
+          </div>
+          <div class="bar">
+            <div class="fill" data-percent="80"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer section">
+      <p>Keep improving a little every day.</p>
+    </footer>
+  </div>
+
+  <script src="progress.js"></script>
+  <!-- BOTTOM NAVIGATION (Paste this in ALL pages) -->
+<style>
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-width: 480px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(18px);
+    border-top: 1px solid rgba(148, 163, 184, 0.3);
+    z-index: 1000;
+  }
+  .nav-item {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.75rem;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  .nav-item:hover, .nav-item.active {
+    color: #4fd1c5;
+    transform: translateY(-3px);
+  }
+  .nav-icon {
+    font-size: 1.3rem;
+    display: block;
+    margin-bottom: 2px;
+  }
+</style>
+
+<nav class="bottom-nav">
+  <a href="index.html" class="nav-item">
+    <span class="nav-icon">📅</span>
+    Planner
+  </a>
+  <a href="progress.html" class="nav-item">
+    <span class="nav-icon">📊</span>
+    Progress
+  </a>
+  <a href="career.html" class="nav-item">
+    <span class="nav-icon">🚀</span>
+    Career
+  </a>
+  <a href="test.html" class="nav-item">
+    <span class="nav-icon">📝</span>
+    Test
+  </a>
+</nav>
+
+<script src="script.js"></script>
+
+</body>
+</html>

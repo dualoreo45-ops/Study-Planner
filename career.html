@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career – Matric Planner</title>
+  <link rel="stylesheet" href="career.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="nav">
+      <h1 class="logo">Career</h1>
+      <div class="nav-badge">Plan your future</div>
+    </header>
+
+    <section class="hero section">
+      <div class="hero-content">
+        <h2>Career Interests</h2>
+        <p>Choose fields you like and write your goals for after Matric.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="glass-card">
+        <h3>Pick Your Interests</h3>
+
+        <div class="chips" id="interestChips">
+          <button class="chip">Engineering</button>
+          <button class="chip">Medical</button>
+          <button class="chip">Computer Science</button>
+          <button class="chip">Business</button>
+          <button class="chip">Arts</button>
+          <button class="chip">Government Jobs</button>
+        </div>
+
+        <h3 style="margin-top:16px;">Your Career Goal</h3>
+        <textarea id="careerGoal" placeholder="Example: I want to study pre-engineering and become an electrical engineer."></textarea>
+
+        <button class="primary-btn" id="saveCareerBtn">Save Career Plan</button>
+
+        <p class="saved-text" id="savedText" hidden>
+          Career plan saved locally on this device.
+        </p>
+      </div>
+    </section>
+
+    <footer class="footer section">
+      <p>Your marks today shape your career tomorrow.</p>
+    </footer>
+  </div>
+
+  <script src="career.js"></script>
+  <!-- BOTTOM NAVIGATION (Paste this in ALL pages) -->
+<style>
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-width: 480px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(18px);
+    border-top: 1px solid rgba(148, 163, 184, 0.3);
+    z-index: 1000;
+  }
+  .nav-item {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.75rem;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  .nav-item:hover, .nav-item.active {
+    color: #4fd1c5;
+    transform: translateY(-3px);
+  }
+  .nav-icon {
+    font-size: 1.3rem;
+    display: block;
+    margin-bottom: 2px;
+  }
+</style>
+
+<nav class="bottom-nav">
+  <a href="index.html" class="nav-item">
+    <span class="nav-icon">📅</span>
+    Planner
+  </a>
+  <a href="progress.html" class="nav-item">
+    <span class="nav-icon">📊</span>
+    Progress
+  </a>
+  <a href="career.html" class="nav-item">
+    <span class="nav-icon">🚀</span>
+    Career
+  </a>
+  <a href="test.html" class="nav-item">
+    <span class="nav-icon">📝</span>
+    Test
+  </a>
+</nav>
+
+<script src="script.js"></script>
+
+</body>
+</html>
